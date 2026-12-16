@@ -612,11 +612,15 @@ public final class HammerContentGameTest {
         BlockPos triggerRelative = new BlockPos(1, 2, 1);
         BlockPos ineligibleRelative = new BlockPos(2, 2, 1);
         BlockPos eligibleRelative = new BlockPos(3, 2, 1);
-        helper.setBlock(triggerRelative, Blocks.OAK_PLANKS);
-        helper.setBlock(ineligibleRelative, Blocks.OAK_LEAVES);
-        helper.setBlock(eligibleRelative, Blocks.OAK_PLANKS);
-
         try {
+            helper.setBlock(triggerRelative, Blocks.OAK_PLANKS);
+            helper.setBlock(ineligibleRelative, Blocks.OAK_LEAVES.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
+            require(helper, !level.getBlockState(helper.absolutePos(ineligibleRelative)).is(ExcavationTags.HAMMER_MINEABLE),
+                    "The ineligible fixture is unexpectedly hammer-mineable");
+            helper.setBlock(eligibleRelative, Blocks.OAK_PLANKS);
+            require(helper, level.getBlockState(helper.absolutePos(eligibleRelative)).is(ExcavationTags.HAMMER_MINEABLE),
+                    "The eligible fixture is not hammer-mineable");
             player.setItemInHand(InteractionHand.MAIN_HAND, stack);
             selectArea(helper, player, stack, ExcavationItems.NETHERITE_HAMMER, triggerRelative, eligibleRelative);
             helper.setBlock(triggerRelative, Blocks.AIR); // The triggering block was mined manually.
