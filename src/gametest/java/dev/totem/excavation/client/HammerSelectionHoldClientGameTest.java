@@ -10,6 +10,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /** Survival regression for one request per press and full held-attack crack suppression. */
 @SuppressWarnings("UnstableApiUsage")
@@ -31,15 +33,22 @@ public final class HammerSelectionHoldClientGameTest implements FabricClientGame
             context.waitFor(client -> client.player != null
                     && client.player.getMainHandItem().is(ExcavationItems.WOODEN_HAMMER));
             context.getInput().lookAt(TARGET);
-            context.waitTicks(3);
+            context.waitFor(client -> client.level != null
+                    && client.level.getBlockState(TARGET).is(Blocks.OAK_PLANKS)
+                    && client.hitResult instanceof BlockHitResult hit
+                    && hit.getType() == HitResult.Type.BLOCK
+                    && hit.getBlockPos().equals(TARGET));
             context.getInput().holdShift();
             context.waitTicks(3);
-            context.waitFor(client -> client.player != null && client.player.isShiftKeyDown());
+            context.waitFor(client -> client.player != null && client.player.isShiftKeyDown()
+                    && client.hitResult instanceof BlockHitResult hit
+                    && hit.getType() == HitResult.Type.BLOCK
+                    && hit.getBlockPos().equals(TARGET));
 
             int initialDamage = context.computeOnClient(
                     client -> client.player.getMainHandItem().getDamageValue()
             );
-            context.getInput().holdMouse(0);
+            context.getInput().holdKey(options -> options.keyAttack);
             try {
                 for (int tick = 0; tick < 20; tick++) {
                     context.waitTick();
@@ -54,7 +63,7 @@ public final class HammerSelectionHoldClientGameTest implements FabricClientGame
                     });
                 }
             } finally {
-                context.getInput().releaseMouse(0);
+                context.getInput().releaseKey(options -> options.keyAttack);
             }
 
             context.waitFor(client -> {
@@ -69,7 +78,7 @@ public final class HammerSelectionHoldClientGameTest implements FabricClientGame
             captureDepthTestedOutline(context, singleplayer);
 
             // A second physical press on the same block is one new request and clears A.
-            context.getInput().pressMouse(0);
+            context.getInput().pressKey(options -> options.keyAttack);
             context.waitFor(client -> client.player.getMainHandItem().get(
                     ExcavationDataComponents.AREA_SELECTION
             ) == null);
@@ -85,7 +94,7 @@ public final class HammerSelectionHoldClientGameTest implements FabricClientGame
             context.getInput().releaseShift();
         } finally {
             // Input cleanup is safe even when setup/assertions fail halfway through.
-            context.getInput().releaseMouse(0);
+            context.getInput().releaseKey(options -> options.keyAttack);
             context.getInput().releaseShift();
         }
     }
@@ -93,14 +102,16 @@ public final class HammerSelectionHoldClientGameTest implements FabricClientGame
     private static void captureDepthTestedOutline(
             ClientGameTestContext context,
             TestSingleplayerContext singleplayer) {
-        context.getInput().releaseMouse(0);
+        context.getInput().releaseKey(options -> options.keyAttack);
         context.getInput().releaseShift();
         context.getInput().lookAt(TARGET);
         context.waitTicks(2);
         context.getInput().holdShift();
 
-        singleplayer.getServer().runCommand("fill -1 80 -2 1 83 -2 minecraft:stone_bricks");
+        singleplayer.getServer().runCommand("fill 0 80 -2 0 83 -2 minecraft:stone_bricks");
         context.waitFor(client -> client.level.getBlockState(new BlockPos(0, 81, -2)).is(Blocks.STONE_BRICKS));
+        context.waitTicks(20);
+        singleplayer.getConnection().waitForChunksRender();
 
         AABB partlyOccludedSelection = AABB.encapsulatingFullBlocks(
                 new BlockPos(-2, 80, -3),

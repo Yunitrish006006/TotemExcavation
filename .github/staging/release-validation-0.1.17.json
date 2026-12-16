@@ -1,0 +1,12 @@
+{
+  "version": "0.1.17",
+  "java": 25,
+  "minecraft": "26.4",
+  "artifact": "totem-excavation-0.1.17.jar",
+  "sha512": "f806786524b3305866e83ebb00a1f8724fbf3b4e6d1ad7f382c347bf20acbe61437f47828d8e9202c69da1f3b198c4fdce01c678fada3e667fe6f075a0cc3f83",
+  "core_version": "0.7.25",
+  "core_source_commit": "b752da8effa78be92c6ce1d1cefef0931ad3f4d3",
+  "core_artifact_sha512": "698af3bb2e0d8f8638865cda2d70cfdd8efb858920aeab36ddda9605a5852da020259d721341844ea193eaa4ddbf8db884c4f4221234135acbc0977bbd8815c2",
+  "validation_scope": "Local Java 25 build and server GameTests passed with the pinned Core build; exact-source CI and Modrinth read-back remain mandatory.",
+  "independent_review": "Independent local source and CI workflow reviews completed; exact-source CI and release review remain pending."
+}

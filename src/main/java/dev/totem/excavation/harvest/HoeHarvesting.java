@@ -56,7 +56,7 @@ public final class HoeHarvesting {
         }
 
         drops.forEach(drop -> Block.popResource(level, pos, drop));
-        matureState.spawnAfterBreak(level, pos, hoe, true);
+        matureState.spawnAfterBreak(level, pos, hoe, true, player);
         level.levelEvent(player, BREAK_EVENT, pos, Block.getId(matureState));
         level.gameEvent(
                 GameEvent.BLOCK_CHANGE,
