@@ -1,5 +1,15 @@
 # Totem Excavation
 
+**0.1.17 · Minecraft 26.4** · [GitHub Releases](https://github.com/Yunitrish006006/TotemExcavation/releases) · [更新紀錄](CHANGELOG.md)
+
+## 安裝與操作
+
+用戶端與伺服器請使用 Minecraft 26.4、Java 25 以上、Fabric Loader 0.20.1 以上，以及對應 26.4 的 [Fabric API](https://modrinth.com/mod/fabric-api)。建議搭配 [TotemCore 0.7.25](https://github.com/Yunitrish006006/TotemCore/releases/tag/v0.7.25)，相容範圍為 `>=0.7.23 <0.8.0`。將模組 JAR 放進 `mods`，升級時請移除同模組的舊檔。
+
+1. 主手拿著同一把採掘槌，蹲下並依序左鍵點擊兩個可採掘方塊，設定範圍的兩個角。
+2. 放開蹲下鍵，在範圍內按左鍵開始採掘。蹲下再點任一角即可清除選區。
+3. 手持鋤頭對成熟作物按右鍵，可收割並預留一份種植物重新播種。
+
 Totem Excavation owns seven area-mining hammers: wood, stone,
 copper, iron, gold, diamond and netherite. It requires Fabric API and
 TotemCore on Minecraft 26.4 with Java 25.
